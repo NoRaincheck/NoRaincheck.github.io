@@ -24,12 +24,25 @@ In this day of AI, it's probably easy to come up with a simple logging format an
 
 I also want to make it 'Markdown'-friendly so that it parses correctly.
 
-General principles:
+The format should be simple to write by hand and easy to parse:
 
-- An entry starts with a date in ISO format, e.g. `2026-05-16`. Additional detail, such as the day of the week, can follow the date. Any text after the date can be ignored; there's nothing important there.
-- Prose that doesn't start with the date is ignored and treated as commentary.
-- A line that's completely bold or italicized is treated as a section (e.g. lunch, breakfast, snack).
-- An unordered list is treated as a list of foods. The only special feature is that parentheses `()` must contain the calorie count. They can appear anywhere, though conventionally they're at the end.
+- A day starts on a line beginning with a valid date in `YYYY-MM-DD` format, such as `2026-05-16`. Optional text after the date, such as the day of the week, is ignored. The day's entry continues until the next date line or the end of the file.
+- A section heading is optional. Within a day's entry, a standalone line consisting only of a bold or italic label names a section, such as breakfast, lunch, or snack. The section applies to the food items that follow it until another section or date begins.
+- A Markdown unordered-list item represents one food or drink. If known, put its calorie estimate as a whole number in parentheses on the item, for example `(320)` for 320 calories. It can appear anywhere on the item, though putting it at the end is easiest to read. An item can be left without an estimate for an LLM to fill in later.
+- Other lines, including prose that doesn't start with a date, are commentary and aren't included in the food or calorie data. Blank lines are ignored.
 
-After an entry is written, an LLM can fill in the calorie counts (there's no need to be too specific). The format is simple enough that it should be easy to draw a chart later and track calorie intake over time.
+For example:
+
+```markdown
+2026-05-16 Saturday
+**Breakfast**
+- Toast with peanut butter (320)
+
+Had breakfast late.
+
+*Lunch*
+- Vegetable soup (250)
+```
+
+After an entry is written, an LLM can add approximate calorie estimates where they're missing. A chart can then sum the estimates by day to track intake over time.
 
