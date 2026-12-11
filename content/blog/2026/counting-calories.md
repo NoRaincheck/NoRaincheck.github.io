@@ -46,3 +46,9 @@ Had breakfast late.
 
 After an entry is written, an LLM can add approximate calorie estimates where they're missing. A chart can then sum the estimates by day to track intake over time.
 
+# Getting the Data
+
+The datasets are pretty well known, infact official FDC data has these dataset:
+
+- foodnutri-nutrition-data.csv is sourced from: https://foodnutri.com/data
+- FNDSS-2021-2023.json is sourced from: https://fdc.nal.gov/download-datasets/
