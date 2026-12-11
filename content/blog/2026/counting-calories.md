@@ -52,3 +52,7 @@ The datasets are pretty well known, infact official FDC data has these dataset:
 
 - foodnutri-nutrition-data.csv is sourced from: https://foodnutri.com/data
 - FNDSS-2021-2023.json is sourced from: https://fdc.nal.gov/download-datasets/
+
+# Lessons and Thoughts
+
+This was an interesting experiment. When you're working with constraints you 'reach' out for unusual solutions. Since I was sticking with github flavoured markdown (actually only needed front-matter extension), there were no 'unusual extensions' available. If there were extensions, I may have opted for `{includes <file.md>}` style pattern which would allow adding formatted tables like via `great_tables` and similar. Instead I simplified it by inserting images. Since this data (which is compiled and built from underlying datasources) isn't meant to be human edit-able, it created a nice 'separation' between and lead it to be easier to edit by hand (and at the same time, a nice generation of the final readable artifacts).
